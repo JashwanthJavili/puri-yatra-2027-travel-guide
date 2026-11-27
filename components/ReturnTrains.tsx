@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Clock, Info, MapPin, Sparkles, Ticket, X } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Clock, Info, MapPin, X } from "lucide-react";
 import { KM_FROM_PURI, minutesBetween, returnDay, runsOnReturnDate, seatsAsOn, tidyName, type ReturnOption } from "@/data/returns";
 import { dict, fmtDate, fmtDuration, fmtLongDate, stationName, type Lang } from "@/lib/i18n";
 
@@ -78,11 +78,6 @@ function RouteScene({ early, board, down, lang }: { early: Stn; board: Stn; down
         <circle className="rt-sc-pin b" cx={180} cy={93} r={4.5} />
         <circle className="rt-sc-pin c" cx={330} cy={93} r={3.5} />
 
-        {/* platforms */}
-        <rect className="rt-sc-plat" x={6} y={80} width={48} height={5} rx={1.5} />
-        <rect className="rt-sc-plat on" x={150} y={80} width={70} height={5} rx={1.5} />
-        <rect className="rt-sc-plat" x={306} y={80} width={48} height={5} rx={1.5} />
-
         <Board x={30} code={early.code} />
         <Board x={180} code={board.code} on />
         <Board x={330} code={down.code} />
@@ -90,20 +85,6 @@ function RouteScene({ early, board, down, lang }: { early: Stn; board: Stn; down
         {/* track: sleepers + two rails */}
         <line className="rt-sc-sleepers" x1={0} y1={79} x2={360} y2={79} />
         <line className="rt-sc-rail" x1={0} y1={77.5} x2={360} y2={77.5} />
-
-        {/* ripple on your platform when the train stops */}
-        <ellipse className="rt-sc-ripple" cx={196} cy={81} rx={16} ry={3.5} />
-
-        {/* the devotee waiting on your platform */}
-        <g className="rt-sc-person">
-          <g className="rt-sc-walk">
-            <line className="leg l" x1={202} y1={73} x2={201} y2={80} />
-            <line className="leg r" x1={204} y1={73} x2={205} y2={80} />
-            <rect className="torso" x={199.6} y={63.5} width={7} height={11} rx={3} />
-            <circle className="head" cx={203.1} cy={60} r={3} />
-            <rect className="bag" x={206} y={66} width={3.4} height={4.6} rx={0.8} />
-          </g>
-        </g>
 
         {/* the train: two coaches + engine, moving right */}
         <g className="rt-sc-train">
@@ -116,6 +97,26 @@ function RouteScene({ early, board, down, lang }: { early: Stn; board: Stn; down
           <circle className="rt-sc-lamp" cx={121.5} cy={70} r={1.4} />
           <circle className="rt-sc-wheel" cx={90} cy={75} r={2.6} />
           <circle className="rt-sc-wheel" cx={112} cy={75} r={2.6} />
+        </g>
+
+        {/* platforms in the foreground */}
+        <rect className="rt-sc-plat" x={6} y={81} width={48} height={5} rx={1.5} />
+        <rect className="rt-sc-plat on" x={146} y={81} width={78} height={5} rx={1.5} />
+        <rect className="rt-sc-plat" x={306} y={81} width={48} height={5} rx={1.5} />
+
+        {/* ripple on your platform when the train stops */}
+        <ellipse className="rt-sc-ripple" cx={196} cy={83.5} rx={18} ry={3.5} />
+
+        {/* the devotee waiting on your platform: walks to the door and steps in */}
+        <g className="rt-sc-person">
+          <g className="rt-sc-walk">
+            <ellipse className="shadow" cx={210} cy={82.4} rx={5} ry={1} />
+            <line className="leg l" x1={208.6} y1={74} x2={207.6} y2={81.6} />
+            <line className="leg r" x1={211} y1={74} x2={212} y2={81.6} />
+            <rect className="torso" x={206} y={63.5} width={8} height={12} rx={3.4} />
+            <circle className="head" cx={210} cy={59.6} r={3.4} />
+            <rect className="bag" x={213.4} y={66.4} width={4} height={5.4} rx={1} />
+          </g>
         </g>
       </svg>
       <div className="rt-sc-names">
@@ -170,9 +171,6 @@ function MorePopup(props: {
           <X size={18} />
         </button>
         <div className="rt-pop-head">
-          <span className="rt-pop-ic">
-            <Ticket size={20} aria-hidden />
-          </span>
           <div>
             <h3 id={titleId} className="rt-pop-title">
               {T.popTitle(early.name)}
@@ -360,14 +358,11 @@ export default function ReturnCard({ opt, lang }: { opt: ReturnOption; lang: Lan
                 </p>
                 {better && rows.length > 0 && (
                   <button type="button" className="rt-more" onClick={() => setPop(true)}>
-                    <span className="rt-more-ic">
-                      <Sparkles size={18} aria-hidden />
-                    </span>
                     <span className="rt-more-txt">
                       <b>{T.moreBtn}</b>
                       <small>{T.moreSub(st(better.code))}</small>
                     </span>
-                    <ChevronRight size={18} aria-hidden />
+                    <ChevronRight size={20} className="rt-more-chev" aria-hidden />
                   </button>
                 )}
               </section>
